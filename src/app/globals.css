@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-display);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-azur: var(--azur);
+  --color-pale: var(--pale);
+  --color-abricot: var(--abricot);
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-brand-strong: var(--brand-strong);
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ─── Electro Lamyae brand tokens ────────────────────────────
+   Two sides, two colours: powder blue for the first product, apricot for the second, everywhere a
+   choice is shown. Wine (lamyae: dark-lipped) is kept for the action that moves forward. */
+:root {
+  --ink-base: #2a0f1a;
+  --brand: #7d1230;
+  --brand-strong: #5c0b22;
+  --azur: #bfdcf5;
+  --pale: #f1f6fb;
+  --abricot: #ffc9a0;
+  --background: #ffffff;
+  --foreground: var(--ink-base);
+  --card: #ffffff;
+  --card-foreground: var(--ink-base);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink-base);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: #e1ecf7;
+  --secondary-foreground: var(--ink-base);
+  --muted: #f1f6fb;
+  --muted-foreground: #66535c;
+  --accent: #ffe9d8;
+  --accent-foreground: var(--ink-base);
+  --ink: var(--ink-base);
+  --ink-foreground: #fdf6f1;
+  --success: #12805c;
+  --success-strong: #0e6a4c;
+  --destructive: #b3261e;
+  --border: #e2dce0;
+  --input: #b9acb3;
+  --ring: var(--ink-base);
+  --chart-1: #7d1230;
+  --chart-2: #7fb2de;
+  --chart-3: #12805c;
+  --chart-4: #94828a;
+  --chart-5: #ee9a5c;
+  --radius: 0.5rem;
+  --shadow-card: none;
+  --shadow-lift: 0 18px 40px -20px rgb(42 15 26 / 0.35);
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--ink-base);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f6fb;
+  --sidebar-accent-foreground: var(--ink-base);
+  --sidebar-border: #e2dce0;
+  --sidebar-ring: var(--ink-base);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+@layer base {
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+  ::selection {
+    background: var(--abricot);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Headline voice: Changa, the squared lettering of a control panel. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8;
+}
+
+/* Figures: proportional, because the tabular "1" of Onest leaves holes inside prices. */
+@utility price {
+  font-variant-numeric: lining-nums proportional-nums;
+}
+
+/* Room for the mobile bottom navigation (64px + safe area). */
+@utility pb-bottom-nav {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.prose-store {
+  @apply text-[15px] leading-7 text-foreground/85;
+}
+.prose-store p { @apply mb-4; }
+.prose-store ul { @apply mb-4 list-disc ps-5; }
+.prose-store li { @apply mb-1; }
+.prose-store h2, .prose-store h3 { @apply mt-6 mb-3 font-semibold text-foreground; }
+
+/* ─── Arabic (RTL) ─────────────────────────────────────────
+   Changa draws both scripts, so Arabic pages use it for the text too. Tight tracking would break
+   joined Arabic letterforms, and Arabic needs more line height than the Latin headings. */
+html:lang(ar) {
+  --font-body: var(--font-display) !important;
+}
+html:lang(ar) * {
+  letter-spacing: 0 !important;
+}
+html:lang(ar) :is(h1, h2, h3, .display) {
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
